@@ -1,0 +1,132 @@
+/* BACKGROUND IMAGE + OVERLAY */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url("https://i.imgur.com/SZQj3iW.jpg") no-repeat center center/cover;
+    background-attachment: fixed;
+}
+
+.overlay {
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.55);
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(12, 165, 77, 0.85);
+    padding: 14px 40px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(4px);
+}
+
+.navbar .logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.navbar nav a {
+    color: white;
+    margin-left: 25px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 8px;
+    color: #0c6d2a;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #333;
+}
+
+/* FEATURE CARDS */
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-link:hover {
+    transform: translateY(-8px);
+}
+
+.card-link:hover .card {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    border: 1px solid rgba(12, 165, 77, 0.6);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    width: 300px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    text-align: center;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: all 0.3s ease;
+}
+
+.card .icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+/* WHY US SECTION */
+.why-us {
+    background: rgba(255, 255, 255, 0.65);
+    margin: 40px 20px;
+    border-radius: 15px;
+    padding: 40px 20px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+.why-us h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.why-cards {
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.why-cards div {
+    max-width: 250px;
+}
+
+.credit {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #111;
+}

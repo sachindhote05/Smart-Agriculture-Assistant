@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .page-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #0ca54d;
+        }
+        .upload-box {
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed #0ca54d;
+            border-radius: 14px;
+            background: #f3fff6;
+        }
+        .predict-btn {
+            padding: 8px 18px;
+            background: #0ca54d;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        .result-section {
+            margin-top: 25px;
+            text-align: center;
+        }
+        .result-section img {
+            width: 260px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .result-text {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .confidence {
+            font-size: 16px;
+            margin-top: 6px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo">🌱 CropHealth</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/weather">Weather</a>
+            <a href="/soil">Soil</a>
+            <a href="/crop">Crop</a>
+        </nav>
+    </div>
+
+    <div class="page-container">
+        <h2>Crop Prediction</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="upload-box">
+                <p>Select a plant leaf image:</p>
+                <input type="file" name="file" required>
+                <button class="predict-btn">Predict</button>
+            </div>
+        </form>
+
+        {% if img_name %}
+        <div class="result-section">
+            <img src="/static/uploads/{{ img_name }}" alt="Uploaded Image">
+            <div class="result-text">Prediction: {{ result }}</div>
+            <div class="confidence">Confidence: {{ confidence }}</div>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

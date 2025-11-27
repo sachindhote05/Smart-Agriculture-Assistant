@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agriculture Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="overlay">
+
+        <!-- NAVBAR -->
+        <div class="navbar">
+            <div class="logo">🌾 CropHealth</div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/weather">Weather</a>
+                <a href="/soil">Soil</a>
+                <a href="/crop">Crop</a>
+            </nav>
+        </div>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <h1>Smart Agriculture Assistant</h1>
+            <p>Check Weather • Analyze Soil • Predict Crop Diseases</p>
+        </section>
+
+        <!-- 3 FEATURES -->
+        <section class="features">
+            <a href="/weather" class="card-link">
+                <div class="card">
+                    <div class="icon">🌤️</div>
+                    <h3>Weather Check</h3>
+                    <p>Find real-time temperature, humidity & weather conditions.</p>
+                </div>
+            </a>
+
+            <a href="/soil" class="card-link">
+                <div class="card">
+                    <div class="icon">🟦</div>
+                    <h3>Soil Testing</h3>
+                    <p>Upload a soil image and get quality & fertility analysis.</p>
+                </div>
+            </a>
+
+            <a href="/crop" class="card-link">
+                <div class="card">
+                    <div class="icon">🌱</div>
+                    <h3>Crop Prediction</h3>
+                    <p>Detect plant leaf diseases using AI-powered deep learning.</p>
+                </div>
+            </a>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="why-us">
+            <h2>Why Choose Us?</h2>
+
+            <div class="why-cards">
+                <div>
+                    <h3>🔥 Fast</h3>
+                    <p>Instant analysis in just seconds.</p>
+                </div>
+                <div>
+                    <h3>🧠 Smart</h3>
+                    <p>AI-powered predictions with high accuracy.</p>
+                </div>
+                <div>
+                    <h3>🌿 Farmers First</h3>
+                    <p>Designed to help agriculture grow smarter.</p>
+                </div>
+            </div>
+
+            <p class="credit">Developed by <b>Sachin</b> ✨ <b>Nihal</b> ✨ <b>Ridhhi</b> — <b>LNCTE</b></p>
+        </section>
+
+    </div>
+
+</body>
+</html>

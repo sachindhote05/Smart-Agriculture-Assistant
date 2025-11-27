@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast - CropHealth</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .weather-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .search-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .search-section h2 {
+            text-align: center;
+            color: #0ca54d;
+            margin-bottom: 20px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            padding: 12px 15px;
+            border: 2px solid #0ca54d;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 300px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-form input:focus {
+            outline: none;
+            border-color: #099d44;
+            box-shadow: 0 0 8px rgba(12, 165, 77, 0.3);
+        }
+
+        .search-form button {
+            padding: 12px 30px;
+            background: #0ca54d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .search-form button:hover {
+            background: #099d44;
+        }
+
+        .current-weather {
+            background: linear-gradient(135deg, #0ca54d 0%, #099d44 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(12, 165, 77, 0.3);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .current-weather h3 {
+            font-size: 28px;
+            margin: 0 0 10px 0;
+        }
+
+        .weather-icon {
+            font-size: 60px;
+            margin: 15px 0;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .detail-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .detail-box h4 {
+            margin: 0 0 8px 0;
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-box p {
+            margin: 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .forecast-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .forecast-section h3 {
+            text-align: center;
+            color: #0ca54d;
+            margin-bottom: 25px;
+        }
+
+        .forecast-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .forecast-card {
+            background: linear-gradient(to bottom, #f0f8f4, #e8f5f0);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #0ca54d;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .forecast-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(12, 165, 77, 0.2);
+        }
+
+        .forecast-card .day {
+            font-weight: bold;
+            color: #0ca54d;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .forecast-card .icon {
+            font-size: 40px;
+            margin: 10px 0;
+        }
+
+        .forecast-card .temp {
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .forecast-card .condition {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .recommendations {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            margin-top: 30px;
+            border-left: 5px solid #0ca54d;
+        }
+
+        .recommendations h3 {
+            color: #0ca54d;
+            margin-top: 0;
+        }
+
+        .recommendations ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendations li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .recommendations li:before {
+            content: "✓";
+            color: #0ca54d;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .recommendations li:last-child {
+            border-bottom: none;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #c33;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #0ca54d;
+        }
+
+        @media (max-width: 600px) {
+            .search-form input {
+                width: 100%;
+            }
+            .current-weather {
+                padding: 25px;
+            }
+            .weather-icon {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo">🌾 CropHealth</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/weather">Weather</a>
+            <a href="/soil">Soil</a>
+            <a href="/crop">Crop</a>
+        </nav>
+    </div>
+
+    <div class="weather-container">
+        
+        <!-- SEARCH SECTION -->
+        <div class="search-section">
+            <h2>🌤️ Weather Forecast</h2>
+            <form method="POST" class="search-form">
+                <input type="text" name="location" placeholder="Enter city name (e.g., Bhopal, Mumbai)" required>
+                <button type="submit">Get Weather</button>
+            </form>
+        </div>
+
+        <!-- CURRENT WEATHER -->
+        {% if weather %}
+            {% if weather.error %}
+                <div class="error-message">
+                    <strong>Error:</strong> {{ weather.error }}
+                </div>
+            {% else %}
+                <div class="current-weather">
+                    <h3>{{ weather.location }}</h3>
+                    <div class="weather-icon">{{ weather.icon }}</div>
+                    <p style="font-size: 18px; margin: 0;">{{ weather.description }}</p>
+                    
+                    <div class="weather-details">
+                        <div class="detail-box">
+                            <h4>🌡️ Temperature</h4>
+                            <p>{{ weather.temp }}°C</p>
+                        </div>
+                        <div class="detail-box">
+                            <h4>💧 Humidity</h4>
+                            <p>{{ weather.humidity }}%</p>
+                        </div>
+                        <div class="detail-box">
+                            <h4>💨 Wind Speed</h4>
+                            <p>{{ weather.wind_speed or 'N/A' }} km/h</p>
+                        </div>
+                        <div class="detail-box">
+                            <h4>🔽 Pressure</h4>
+                            <p>{{ weather.pressure or 'N/A' }} mb</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-DAY FORECAST -->
+                {% if weather.forecast %}
+                <div class="forecast-section">
+                    <h3>📅 5-Day Forecast</h3>
+                    <div class="forecast-cards">
+                        {% for day in weather.forecast %}
+                        <div class="forecast-card">
+                            <div class="day">{{ day.day }}</div>
+                            <div class="icon">{{ day.icon }}</div>
+                            <div class="temp">{{ day.max_temp }}° / {{ day.min_temp }}°</div>
+                            <div class="condition">{{ day.condition }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- FARMING RECOMMENDATIONS -->
+                <div class="recommendations">
+                    <h3>🚜 Farming Recommendations</h3>
+                    <ul>
+                        {% if weather.temp > 35 %}
+                            <li>High temperature detected - Increase irrigation frequency</li>
+                        {% endif %}
+                        
+                        {% if weather.humidity > 80 %}
+                            <li>High humidity - Watch for fungal diseases and mold</li>
+                        {% endif %}
+                        
+                        {% if weather.humidity < 30 %}
+                            <li>Low humidity - Risk of pest outbreaks, spray pesticides</li>
+                        {% endif %}
+                        
+                        {% if 'rain' in weather.description.lower() or 'drizzle' in weather.description.lower() or 'shower' in weather.description.lower() %}
+                            <li>Rainy weather - Avoid applying fertilizers or pesticides</li>
+                        {% else %}
+                            <li>No rain forecast - Plan irrigation accordingly</li>
+                        {% endif %}
+                        
+                        <li>Current conditions are suitable for field operations</li>
+                    </ul>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="success-message">
+                <strong>💡 Tip:</strong> Enter your location above to get real-time weather data and farming recommendations!
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
